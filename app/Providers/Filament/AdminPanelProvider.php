@@ -63,7 +63,7 @@ class AdminPanelProvider extends PanelProvider
         }
 
         return $panel
-            ->navigation(fn(NavigationBuilder $builder) => $this->buildNavigation($builder));
+            ->navigation(fn (NavigationBuilder $builder) => $this->buildNavigation($builder));
     }
 
     /**
@@ -79,11 +79,11 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->brandName('GymMunim')
-            ->brandLogo(fn(): string | HtmlString => $this->isAuthenticationPage()
+            ->brandLogo(fn (): string|HtmlString => $this->isAuthenticationPage()
                 ? new HtmlString(view('filament.auth.logo')->render())
                 : '/images/logo.svg')
-            ->darkModeBrandLogo(fn(): ?string => $this->isAuthenticationPage() ? null : '/images/logo-dark-mode.svg')
-            ->brandLogoHeight(fn(): string => $this->isAuthenticationPage() ? '3rem' : '2.5rem')
+            ->darkModeBrandLogo(fn (): ?string => $this->isAuthenticationPage() ? null : '/images/logo-dark-mode.svg')
+            ->brandLogoHeight(fn (): string => $this->isAuthenticationPage() ? '3rem' : '2.5rem')
             ->favicon('/images/favicon.svg')
             ->unsavedChangesAlerts()
             ->colors($this->colors())
@@ -98,8 +98,8 @@ class AdminPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->widgets([])
             ->plugins([FilamentShieldPlugin::make()
-                ->navigationIcon(fn(): null => null)
-                ->activeNavigationIcon(fn(): null => null)])
+                ->navigationIcon(fn (): null => null)
+                ->activeNavigationIcon(fn (): null => null)])
             ->middleware([
                 SetAppLocale::class,
                 EncryptCookies::class,
@@ -120,7 +120,7 @@ class AdminPanelProvider extends PanelProvider
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_AFTER,
-                fn(): HtmlString => new HtmlString(config('demo.enabled') ? '' :
+                fn (): HtmlString => new HtmlString(config('demo.enabled') ? '' :
                     Blade::render('@livewire(\\App\\Filament\\Livewire\\LocaleSwitcher::class, [], key(\'locale-switcher\'))')
                 ),
             );
@@ -140,7 +140,7 @@ class AdminPanelProvider extends PanelProvider
     protected function buildNavigation(NavigationBuilder $builder): NavigationBuilder
     {
         $administration = [
-            ...Settings::getNavigationItems(),
+            ...(Settings::canAccess() ? Settings::getNavigationItems() : []),
             ...UserResource::getNavigationItems(),
             ...StaffLeaveResource::getNavigationItems(),
             ...RoleResource::getNavigationItems(),
@@ -199,8 +199,8 @@ class AdminPanelProvider extends PanelProvider
                 [
                     NavigationItem::make(__('app.navigation.dashboard'))
                         ->icon('heroicon-o-chart-bar')
-                        ->url(fn() => Dashboard::getUrl())
-                        ->activeWhen(fn() => request()->routeIs('filament.admin.pages.dashboard')),
+                        ->url(fn () => Dashboard::getUrl())
+                        ->activeWhen(fn () => request()->routeIs('filament.admin.pages.dashboard')),
                     ...AttendanceResource::getNavigationItems(),
                 ]
             );
@@ -215,17 +215,17 @@ class AdminPanelProvider extends PanelProvider
     {
         return [
             'primary' => [
-                50 => '#eef2ff',
-                100 => '#e0e7ff',
-                200 => '#c7d2fe',
-                300 => '#a5b4fc',
-                400 => '#818cf8',
-                500 => '#6366f1',
-                600 => '#4f46e5',
-                700 => '#4338ca',
-                800 => '#3730a3',
-                900 => '#312e81',
-                950 => '#1e1b4b',
+                50 => '#fdf2f3',
+                100 => '#fbe3e5',
+                200 => '#f7c8cc',
+                300 => '#ef9ca3',
+                400 => '#e26670',
+                500 => '#cc3342',
+                600 => '#b01c2c',
+                700 => '#9b111e',
+                800 => '#7d101b',
+                900 => '#5f1118',
+                950 => '#35060b',
             ],
             'danger' => Color::Rose,
             'gray' => Color::Gray,

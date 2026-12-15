@@ -9,15 +9,15 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-gymie-50: #eef2ff;
-    --color-gymie-100: #e0e7ff;
-    --color-gymie-200: #c7d2fe;
-    --color-gymie-300: #a5b4fc;
-    --color-gymie-400: #818cf8;
-    --color-gymie-500: #6366f1;
-    --color-gymie-600: #4f46e5;
-    --color-gymie-700: #4338ca;
-    --color-gymie-800: #3730a3;
-    --color-gymie-900: #312e81;
-    --color-gymie-950: #1e1b4b;
+    --color-gymie-50: #fdf2f3;
+    --color-gymie-100: #fbe3e5;
+    --color-gymie-200: #f7c8cc;
+    --color-gymie-300: #ef9ca3;
+    --color-gymie-400: #e26670;
+    --color-gymie-500: #cc3342;
+    --color-gymie-600: #b01c2c;
+    --color-gymie-700: #9b111e;
+    --color-gymie-800: #7d101b;
+    --color-gymie-900: #5f1118;
+    --color-gymie-950: #35060b;
 }

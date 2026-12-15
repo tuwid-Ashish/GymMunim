@@ -63,7 +63,7 @@ class TopPlansByCollectedBarChartWidget extends ChartWidget
                 [
                     'label' => __('app.analytics.collected'),
                     'data' => $values,
-                    'backgroundColor' => 'rgba(59, 130, 246, 0.75)',
+                    'backgroundColor' => 'rgba(155, 17, 30, 0.8)',
                 ],
             ],
             'labels' => $labels,

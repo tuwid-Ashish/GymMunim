@@ -30,7 +30,14 @@ A demo installation shows the product pages at `/`, a one-click demo login and s
    `* * * * * cd /path/to/gymmunim && php artisan schedule:run >> /dev/null 2>&1`
 4. Keep a queue worker running: `php artisan queue:work`.
 
-Optional: `DEMO_CONTACT_WHATSAPP=91XXXXXXXXXX` adds a WhatsApp link to the product pages.
+Optional settings:
+
+- `DEMO_CONTACT_WHATSAPP=91XXXXXXXXXX` adds a WhatsApp link to the product pages.
+- `DEMO_LEAD_EMAIL=you@example.com` emails you each call request (needs the `MAIL_*` settings).
+
+Call requests are always saved to `storage/leads/requests.csv`. Include that file in your backups.
+
+Product page photos are set in `config/site.php`; screenshots are in `public/images/site/`.
 
 **Never set `DEMO_MODE=true` on a real gym's installation.** The reset erases all data.
 

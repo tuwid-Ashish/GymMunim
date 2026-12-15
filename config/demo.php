@@ -9,4 +9,10 @@ return [
 
     // Optional WhatsApp number (digits with country code) shown on the product pages.
     'contact_whatsapp' => env('DEMO_CONTACT_WHATSAPP'),
+
+    // "Request a call" submissions are appended here (opens in Excel).
+    'leads_path' => storage_path('leads/requests.csv'),
+
+    // Optional address that also receives each request. Needs the MAIL_* settings.
+    'lead_email' => env('DEMO_LEAD_EMAIL'),
 ];

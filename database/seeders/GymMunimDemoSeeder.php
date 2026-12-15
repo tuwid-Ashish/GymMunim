@@ -3,12 +3,14 @@
 namespace Database\Seeders;
 
 use App\Contracts\SettingsRepository;
+use App\Models\Attendance;
 use App\Models\Enquiry;
 use App\Models\Expense;
 use App\Models\FollowUp;
 use App\Models\Member;
 use App\Models\Plan;
 use App\Models\Service;
+use App\Models\Subscription;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
@@ -74,13 +76,44 @@ class GymMunimDemoSeeder extends Seeder
         $this->expenses();
 
         // Reuses the upstream subscription, invoice and payment history generator.
-        $this->call([DashboardDemoSeeder::class, AttendanceSeeder::class]);
+        $this->call(DashboardDemoSeeder::class);
+        $this->attendance($owner);
 
         // Keep the Members page in step with the dashboard's active member count.
         Member::query()->update(['status' => 'inactive']);
         Member::query()
             ->whereHas('subscriptions', fn ($query) => $query->whereIn('status', ['ongoing', 'expiring']))
             ->update(['status' => 'active']);
+    }
+
+    /** A month of check-ins with morning and evening rush hours, never in the future. */
+    private function attendance(User $recordedBy): void
+    {
+        $now = now('Asia/Kolkata');
+        $memberships = Subscription::query()->whereIn('status', ['ongoing', 'expiring'])->get();
+
+        foreach (range(0, 29) as $daysAgo) {
+            $day = $now->copy()->subDays($daysAgo)->startOfDay();
+            $turnout = $day->isSunday() ? 15 : fake()->numberBetween(35, 55);
+
+            foreach ($memberships->random((int) round($memberships->count() * $turnout / 100)) as $subscription) {
+                $hour = fake()->randomElement([6, 6, 7, 7, 7, 8, 8, 9, 10, 12, 16, 17, 18, 18, 19, 19, 19, 20, 21]);
+                $at = $day->copy()->setTime($hour, fake()->numberBetween(0, 59));
+
+                if ($at->isAfter($now) || $at->toDateString() < $subscription->start_date->toDateString()) {
+                    continue;
+                }
+
+                Attendance::query()->firstOrCreate(
+                    ['member_id' => $subscription->member_id, 'visited_on' => $day->toDateString()],
+                    [
+                        'subscription_id' => $subscription->id,
+                        'checked_in_by_id' => $recordedBy->id,
+                        'checked_in_at' => $at->utc(),
+                    ],
+                );
+            }
+        }
     }
 
     private function writeSettings(): void
@@ -98,6 +131,7 @@ class GymMunimDemoSeeder extends Seeder
             'city' => 'Pune',
             'zip' => '411038',
             'currency' => 'INR',
+            'timezone' => 'Asia/Kolkata',
             'financial_year_start' => now()->month >= 4 ? now()->year.'-04-01' : (now()->year - 1).'-04-01',
             'financial_year_end' => now()->month >= 4 ? (now()->year + 1).'-03-31' : now()->year.'-03-31',
         ]);
