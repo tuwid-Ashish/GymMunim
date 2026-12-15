@@ -38,7 +38,7 @@
                     <a href="https://wa.me/{{ config('demo.contact_whatsapp') }}">WhatsApp us</a>
                 @endif
             </nav>
-            <small>&copy; {{ date('Y') }} GymMunim. Screens show made-up demo data. Photos from Unsplash.</small>
+            <small>&copy; {{ date('Y') }} GymMunim, a product of <a href="https://zarexa.tech" target="_blank" rel="noopener">Zarexa</a>.</small>
         </div>
     </footer>
 </body>

@@ -119,6 +119,10 @@ class AdminPanelProvider extends PanelProvider
             ->databaseNotifications()
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn (): HtmlString => new HtmlString('<p class="text-center text-sm text-gray-500">A product of <a href="https://zarexa.tech" target="_blank" rel="noopener" class="font-medium text-primary-600">Zarexa</a></p>'),
+            )
+            ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_AFTER,
                 fn (): HtmlString => new HtmlString(config('demo.enabled') ? '' :
                     Blade::render('@livewire(\\App\\Filament\\Livewire\\LocaleSwitcher::class, [], key(\'locale-switcher\'))')

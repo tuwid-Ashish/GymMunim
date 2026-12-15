@@ -49,7 +49,6 @@
                     <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
                     <div class="wide">
                         <button class="btn btn-ruby">Send request</button>
-                        <p class="muted">We use these details only to contact you about GymMunim.</p>
                     </div>
                 </form>
             @endif

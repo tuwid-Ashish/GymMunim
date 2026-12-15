@@ -49,7 +49,7 @@
         <img src="{{ config('site.photos.row') }}" alt="A man doing a one-arm dumbbell row" loading="lazy">
         <div class="wrap">
             <h2>See it with a full gym already inside</h2>
-            <p class="lead">The demo has 200 made-up members, their plans, payments and check-ins. No sign-up.</p>
+            <p class="lead">The demo has 200 sample members, their plans, payments and check-ins. No sign-up.</p>
             @include('site.demo-button', ['class' => 'btn-gold', 'label' => 'Open the live demo'])
         </div>
     </section>

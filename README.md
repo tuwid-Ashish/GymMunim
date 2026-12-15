@@ -1,5 +1,7 @@
 # GymMunim
 
+A product of [Zarexa](https://zarexa.tech).
+
 Gym management software for Indian gyms: members, plans, fees and invoices, attendance, enquiries, staff and expenses.
 
 ## What it uses
