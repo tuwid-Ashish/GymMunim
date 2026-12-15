@@ -1,10 +1,17 @@
 <?php
 
 use App\Http\Controllers\AttendanceCheckInController;
+use App\Http\Controllers\DemoLoginController;
 use App\Http\Controllers\ExpenseReceiptController;
 use App\Http\Controllers\InvoiceDocumentController;
 use Filament\Http\Middleware\Authenticate;
 use Illuminate\Support\Facades\Route;
+
+if (config('demo.enabled')) {
+    Route::view('/', 'site.home')->name('site.home');
+    Route::view('/features', 'site.features')->name('site.features');
+    Route::post('/demo', DemoLoginController::class)->middleware('throttle:20,1')->name('demo.login');
+}
 
 Route::get('/attendance/check-in', [AttendanceCheckInController::class, 'create'])
     ->middleware('signed:relative')

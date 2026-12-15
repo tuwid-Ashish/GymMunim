@@ -791,6 +791,6 @@ return [
         'payment_reminder_note' => 'Ceci est un rappel amical : cette facture présente encore un solde dû. Répondez à cet e-mail si vous avez déjà payé ou si vous avez besoin d’aide.',
         'test_subject' => 'Test d’envoi d’e-mail de :gym_name',
         'test_heading' => 'L’envoi d’e-mails fonctionne',
-        'test_body' => 'Ce message confirme que Gymie peut envoyer des e-mails transactionnels pour :gym_name.',
+        'test_body' => 'Ce message confirme que GymMunim peut envoyer des e-mails transactionnels pour :gym_name.',
     ],
 ];

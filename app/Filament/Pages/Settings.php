@@ -43,6 +43,12 @@ class Settings extends Page implements HasForms
         $this->form->fill($settings);
     }
 
+    public static function canAccess(): bool
+    {
+        // Settings are shared by everyone, so public demo visitors can't open them.
+        return ! config('demo.enabled') || (bool) auth()->user()?->hasRole('super_admin');
+    }
+
     public function getTitle(): string
     {
         return __('app.settings.title');

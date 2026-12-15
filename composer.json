@@ -12,6 +12,7 @@
         "php": "^8.4",
         "barryvdh/laravel-dompdf": "^3.1",
         "bezhansalleh/filament-shield": "^4.0",
+        "fakerphp/faker": "^1.23",
         "filament/filament": "^5.12.1",
         "flowframe/laravel-trend": "^0.5.0",
         "laravel/framework": "^13.43",
@@ -23,7 +24,6 @@
     },
     "require-dev": {
         "dedoc/scramble": "^0.13",
-        "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.2",
         "laravel/pint": "^1.13",
         "laravel/sail": "^1.41",

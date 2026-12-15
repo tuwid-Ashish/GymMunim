@@ -29,7 +29,7 @@ class AttendanceCheckInController extends Controller
         return view('attendance.check-in', [
             'gymName' => Data::string(
                 data_get($settings, 'general.gym_name'),
-                AppConfig::string('app.name', 'Gymie'),
+                AppConfig::string('app.name', 'GymMunim'),
             ),
         ]);
     }

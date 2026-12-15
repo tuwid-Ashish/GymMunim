@@ -79,7 +79,7 @@ it('opens setup after a first-time administrator signs in', function (): void {
     $login->assertHasNoErrors();
     $this->assertAuthenticatedAs($admin);
     $this->get(route('filament.admin.pages.dashboard'))->assertRedirect(SetupPage::getUrl());
-    $this->get(SetupPage::getUrl())->assertOk()->assertSee('Welcome to Gymie')->assertDontSee('class="fi-topbar"', false);
+    $this->get(SetupPage::getUrl())->assertOk()->assertSee('Welcome to GymMunim')->assertDontSee('class="fi-topbar"', false);
 });
 
 it('leaves pre-existing workspaces on the dashboard and does not mark configured settings pending', function (): void {
@@ -106,7 +106,7 @@ it('allows an active user with the existing settings update permission to open s
     $permission = Permission::findOrCreate('Update:Settings', 'web');
     $this->actingAs(User::factory()->create()->givePermissionTo($permission));
 
-    $this->get(SetupPage::getUrl())->assertOk()->assertSee('Welcome to Gymie');
+    $this->get(SetupPage::getUrl())->assertOk()->assertSee('Welcome to GymMunim');
 });
 
 it('validates the first step and refuses to finish it out of order', function (): void {

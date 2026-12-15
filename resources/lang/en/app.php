@@ -2,8 +2,8 @@
 
 return [
     'setup' => [
-        'title' => 'Set up Gymie',
-        'welcome' => 'Welcome to Gymie',
+        'title' => 'Set up GymMunim',
+        'welcome' => 'Welcome to GymMunim',
         'welcome_description' => "Let's get your business set up in a few simple steps.",
         'almost_ready' => "You're almost ready",
         'almost_ready_description' => 'Choose the preferences that work for your business.',
@@ -15,7 +15,7 @@ return [
         'business_logo' => 'Business logo',
         'preferences' => 'Preferences',
         'preferences_heading' => 'Regional preferences',
-        'preferences_support' => 'Personalise Gymie for your location.',
+        'preferences_support' => 'Personalise GymMunim for your location.',
         'timezone' => 'Timezone',
         'language' => 'Language',
         'step_count' => 'Step :step of 2',
@@ -24,7 +24,7 @@ return [
         'finish' => 'Finish setup',
         'finish_business_first' => 'Complete your business details before finishing setup.',
         'changed' => 'Setup has changed in another session. Reload this page to continue with the latest details.',
-        'save_failed' => 'Gymie could not save your setup. Please try again.',
+        'save_failed' => 'GymMunim could not save your setup. Please try again.',
         'save_in_progress' => 'Another setup save is in progress. Please try again.',
     ],
     'api' => [
@@ -918,6 +918,6 @@ return [
         'payment_reminder_note' => 'This is a friendly reminder that this invoice has an outstanding balance. Please reply if you have already paid or need assistance.',
         'test_subject' => ':gym_name email delivery test',
         'test_heading' => 'Email delivery is working',
-        'test_body' => 'This message confirms that Gymie can send transactional emails for :gym_name.',
+        'test_body' => 'This message confirms that GymMunim can send transactional emails for :gym_name.',
     ],
 ];

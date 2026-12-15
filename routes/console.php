@@ -8,6 +8,13 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
+if ((bool) config('demo.enabled')) {
+    Schedule::command('gymmunim:demo-reset')
+        ->dailyAt('03:00')
+        ->timezone('Asia/Kolkata')
+        ->withoutOverlapping();
+}
+
 if ((bool) config('gymie.schedule_default_commands', true)) {
     // Mark subscriptions expired every day at 00:00
     Schedule::command('gymie:subscriptions')

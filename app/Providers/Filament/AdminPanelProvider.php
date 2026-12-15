@@ -56,7 +56,13 @@ class AdminPanelProvider extends PanelProvider
      */
     public function panel(Panel $panel): Panel
     {
-        return $this->basePanel($panel)
+        $panel = $this->basePanel($panel);
+
+        if (config('demo.enabled')) {
+            $panel->passwordReset(null, null);
+        }
+
+        return $panel
             ->navigation(fn(NavigationBuilder $builder) => $this->buildNavigation($builder));
     }
 
@@ -72,7 +78,7 @@ class AdminPanelProvider extends PanelProvider
             ->viteTheme('resources/css/filament/admin/theme.css')
             ->login()
             ->passwordReset()
-            ->brandName('Gymie')
+            ->brandName('GymMunim')
             ->brandLogo(fn(): string | HtmlString => $this->isAuthenticationPage()
                 ? new HtmlString(view('filament.auth.logo')->render())
                 : '/images/logo.svg')
@@ -114,7 +120,7 @@ class AdminPanelProvider extends PanelProvider
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_AFTER,
-                fn(): HtmlString => new HtmlString(
+                fn(): HtmlString => new HtmlString(config('demo.enabled') ? '' :
                     Blade::render('@livewire(\\App\\Filament\\Livewire\\LocaleSwitcher::class, [], key(\'locale-switcher\'))')
                 ),
             );
@@ -209,17 +215,17 @@ class AdminPanelProvider extends PanelProvider
     {
         return [
             'primary' => [
-                50 => '#b3fefc',
-                100 => '#37f2ee',
-                200 => '#2dcdc9',
-                300 => '#24adaa',
-                400 => '#1c908d',
-                500 => '#157573',
-                600 => '#0e5c5a',
-                700 => '#084543',
-                800 => '#042f2e',
-                900 => '#021f1e',
-                950 => '#011413',
+                50 => '#eef2ff',
+                100 => '#e0e7ff',
+                200 => '#c7d2fe',
+                300 => '#a5b4fc',
+                400 => '#818cf8',
+                500 => '#6366f1',
+                600 => '#4f46e5',
+                700 => '#4338ca',
+                800 => '#3730a3',
+                900 => '#312e81',
+                950 => '#1e1b4b',
             ],
             'danger' => Color::Rose,
             'gray' => Color::Gray,

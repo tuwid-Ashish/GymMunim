@@ -64,7 +64,7 @@ final class EmailDeliveryContext
         $name = Data::string(data_get($settings, 'general.gym_name', AppConfig::string('app.name')));
 
         return [
-            'name' => $name !== '' ? $name : 'Gymie',
+            'name' => $name !== '' ? $name : 'GymMunim',
             'email' => Data::string(data_get($settings, 'general.gym_email', '')),
             'contact' => Data::string(data_get($settings, 'general.gym_contact', '')),
         ];
