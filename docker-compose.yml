@@ -1,0 +1,52 @@
+# Production: three containers from one image, data in one volume.
+# Copy deploy/env.production.example to .env first. See deploy/README.md.
+x-app: &app
+  image: gymmunim:latest
+  env_file: .env
+  restart: unless-stopped
+  volumes:
+    - storage:/app/storage
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  web:
+    <<: *app
+    build: .
+    command: web
+    ports:
+      - "127.0.0.1:${APP_PORT:-3300}:8080"
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/up"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 300s
+
+  worker:
+    <<: *app
+    command: worker
+    mem_limit: 256m
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+  # Also runs the nightly demo reset, which needs more memory than it idles at.
+  scheduler:
+    <<: *app
+    command: scheduler
+    mem_limit: 768m
+    depends_on:
+      web:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+
+volumes:
+  storage:
