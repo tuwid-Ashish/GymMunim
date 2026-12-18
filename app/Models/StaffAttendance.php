@@ -4,8 +4,10 @@ namespace App\Models;
 
 use App\Support\AppConfig;
 use App\Support\AttendanceAlreadyRecorded;
+use Carbon\CarbonImmutable;
 use Database\Factories\StaffAttendanceFactory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -72,6 +74,14 @@ class StaffAttendance extends Model
     public function checkedInBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'checked_in_by_id')->withTrashed();
+    }
+
+    /** Store the instant in the application timezone, whatever timezone the caller worked in. */
+    protected function checkedInAt(): Attribute
+    {
+        return Attribute::set(fn (mixed $value): ?string => $value === null
+            ? null
+            : CarbonImmutable::parse($value)->setTimezone(config('app.timezone'))->toDateTimeString());
     }
 
     /** @return array<string, string> */

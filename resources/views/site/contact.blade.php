@@ -3,7 +3,9 @@
 @section('title', 'Get in touch')
 
 @section('content')
-    <div class="contact">
+    @include('site.barbell')
+
+    <div class="contact" id="request">
         <aside>
             <img src="{{ config('site.photos.press') }}" alt="A man using a shoulder press machine">
             <h2>Tell us about your gym</h2>
@@ -14,10 +16,11 @@
         </aside>
 
         <section>
-            <h1>Request a call</h1>
+            <h2>Request a call</h2>
 
             @if (session('sent'))
                 <div class="sent" role="status">
+                    <canvas data-lottie="/animations/weightlifting.lottie" width="640" height="480" aria-hidden="true"></canvas>
                     <h3>Request received</h3>
                     <p>We have your details and will call the number you gave.</p>
                 </div>
@@ -43,7 +46,7 @@
                         </select>
                     </label>
                     <label class="wide">Anything you want us to know (optional)
-                        <textarea name="message" maxlength="1000">{{ old('message') }}</textarea>
+                        <textarea name="message" data-needs maxlength="1000">{{ old('message') }}</textarea>
                         @error('message')<span class="error">{{ $message }}</span>@enderror
                     </label>
                     <label class="trap" aria-hidden="true">Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
@@ -54,4 +57,9 @@
             @endif
         </section>
     </div>
+
+    @if (session('sent') || $errors->any())
+        {{-- Land on the form's answer rather than the barbell above it. --}}
+        <script>document.getElementById('request').scrollIntoView({ behavior: 'instant' });</script>
+    @endif
 @endsection

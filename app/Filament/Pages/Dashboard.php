@@ -9,6 +9,12 @@ use App\Filament\Widgets\Analytics\FinancialMetricsWidget;
 use App\Filament\Widgets\Analytics\MembershipMetricsWidget;
 use App\Filament\Widgets\Analytics\MembershipOverviewSubscriptionsTableWidget;
 use App\Filament\Widgets\Analytics\RecentTransactionsTableWidget;
+use App\Filament\Widgets\BusyHoursWidget;
+use App\Filament\Widgets\DashboardWelcomeWidget;
+use App\Filament\Widgets\FeesRingWidget;
+use App\Filament\Widgets\FloorTodayWidget;
+use App\Filament\Widgets\PlanBarsWidget;
+use App\Filament\Widgets\SalesDeskWidget;
 use App\Support\Filament\HasDateRangeFilters;
 use Filament\Pages\Dashboard\Concerns\HasFilters;
 use Filament\Schemas\Components\Component;
@@ -37,6 +43,12 @@ class Dashboard extends \Filament\Pages\Dashboard
     public function getTitle(): string
     {
         return __('app.dashboard.title');
+    }
+
+    /** The welcome card is the on-page heading; the title still names the browser tab. */
+    public function getHeading(): string
+    {
+        return '';
     }
 
     /**
@@ -91,28 +103,54 @@ class Dashboard extends \Filament\Pages\Dashboard
         $columns = $this->getColumns();
 
         return Grid::make(1)->schema([
-            Grid::make($columns)->schema([
-                ...$this->getWidgetsSchemaComponents([
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
+                    DashboardWelcomeWidget::class,
+                ]),
+            ),
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
                     MembershipMetricsWidget::class,
                 ]),
-            ]),
+            ),
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
+                    FloorTodayWidget::class,
+                ]),
+            ),
             Grid::make($columns)->schema(
                 $this->getWidgetsSchemaComponents([
                     FinancialMetricsWidget::class,
                     ExpenseCategoriesDoughnutChartWidget::class,
                 ]),
             ),
-            Grid::make($columns)->schema([
-                ...$this->getWidgetsSchemaComponents([
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
+                    PlanBarsWidget::class,
+                    FeesRingWidget::class,
+                ]),
+            ),
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
+                    BusyHoursWidget::class,
+                ]),
+            ),
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
+                    SalesDeskWidget::class,
+                ]),
+            ),
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
                     MembershipOverviewSubscriptionsTableWidget::class,
                     RecentTransactionsTableWidget::class,
                 ]),
-            ]),
-            Grid::make($columns)->schema([
-                ...$this->getWidgetsSchemaComponents([
+            ),
+            Grid::make($columns)->schema(
+                $this->getWidgetsSchemaComponents([
                     FailedCommunicationDeliveriesTableWidget::class,
                 ]),
-            ]),
+            ),
             Grid::make($columns)->schema(
                 $this->getWidgetsSchemaComponents([
                     CashflowTrendChartWidget::class,

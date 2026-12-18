@@ -39,7 +39,8 @@ class AttendanceOverviewWidget extends StatsOverviewWidget
             ->when(
                 $range,
                 fn (Builder $query, AnalyticsDateRange $range): Builder => $query
-                    ->whereBetween('checked_in_at', [$range->start, $range->end]),
+                    ->where('visited_on', '>=', $range->dateBounds()[0])
+                    ->where('visited_on', '<', $range->dateBounds()[1]),
             );
         $attendanceTotals = (clone $attendanceQuery)
             ->selectRaw('COUNT(*) as total_check_ins')
@@ -52,14 +53,15 @@ class AttendanceOverviewWidget extends StatsOverviewWidget
             ->when(
                 $range,
                 fn (Builder $query, AnalyticsDateRange $range): Builder => $query
-                    ->where('created_at', '<=', $range->end),
+                    ->where('created_at', '<=', $range->end->utc()),
             )
             ->whereDoesntHave(
                 'attendances',
                 fn (Builder $query): Builder => $query->when(
                     $range,
                     fn (Builder $query, AnalyticsDateRange $range): Builder => $query
-                        ->whereBetween('checked_in_at', [$range->start, $range->end]),
+                        ->where('visited_on', '>=', $range->dateBounds()[0])
+                        ->where('visited_on', '<', $range->dateBounds()[1]),
                 ),
             )
             ->count();

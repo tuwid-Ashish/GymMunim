@@ -3,17 +3,51 @@
 @section('title', 'Gym management software for Indian gyms')
 
 @section('content')
-    <section class="hero">
-        <img src="{{ config('site.photos.ropes') }}" alt="A man training with battle ropes">
+    <section class="lift-off">
         <div class="wrap">
-            <h1>Every member. Every rupee. Written down.</h1>
-            <p class="lead">GymMunim keeps your gym's members, fees, attendance and expenses in one place, so the front desk never has to hunt through a register.</p>
+            <h1>Run your gym without <span class="curl">the register<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1000" d="M3 12C22 2 34 2 50 11S80 20 100 10 132 1 150 11 182 20 200 10 232 1 250 11 280 18 297 7"/></svg></span></h1>
+            <p>Members, fees, attendance and expenses in one place, built for Indian gyms.</p>
             <div class="actions">
                 @include('site.demo-button', ['class' => 'btn-gold', 'label' => 'Open the live demo'])
-                <a class="btn btn-line" href="{{ route('site.contact') }}">Request a call</a>
+                <a class="btn btn-white" href="{{ route('site.contact') }}">Request a call</a>
             </div>
+
+            <figure class="window" data-tilt>
+                <div class="window-bar" aria-hidden="true"><i></i><i></i><i></i><span>Dashboard</span></div>
+                <img src="/images/site/dashboard.jpg?v={{ filemtime(public_path('images/site/dashboard.jpg')) }}" alt="The GymMunim dashboard with today's check-ins, member counts and fees still to collect" width="1920" height="1200">
+            </figure>
         </div>
     </section>
+
+    @php($features = ['Member records', 'Fee receipts', 'Dues and renewals', 'QR check-in', 'Enquiry follow-ups', 'Expense book', 'Staff logins', 'Email reminders', 'PDF invoices'])
+    <div class="ticker">
+        <ul>
+            @foreach ([false, true] as $copy)
+                @foreach ($features as $feature)
+                    <li @if ($copy) aria-hidden="true" @endif>{{ $feature }}</li>
+                @endforeach
+            @endforeach
+        </ul>
+    </div>
+
+    <script>
+        // The dashboard leans back at first and stands up as the page scrolls.
+        (() => {
+            const frame = document.querySelector('[data-tilt]');
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            let queued = false;
+            const draw = () => {
+                queued = false;
+                const progress = Math.min(1, Math.max(0, (innerHeight - frame.parentElement.getBoundingClientRect().top - frame.offsetTop) / (innerHeight * 0.75)));
+                frame.style.setProperty('--lean', (1 - progress).toFixed(3));
+            };
+            addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+            addEventListener('resize', draw);
+            draw();
+        })();
+    </script>
+
+    @include('site.features-home')
 
     <section class="wrap story">
         <div>
@@ -45,35 +79,34 @@
         </div>
     </section>
 
-    <section class="band">
-        <img src="{{ config('site.photos.row') }}" alt="A man doing a one-arm dumbbell row" loading="lazy">
-        <div class="wrap">
-            <h2>See it with a full gym already inside</h2>
-            <p class="lead">The demo has 200 sample members, their plans, payments and check-ins. No sign-up.</p>
-            @include('site.demo-button', ['class' => 'btn-gold', 'label' => 'Open the live demo'])
+    <section class="wrap voices" data-reveal>
+        <h2>What a week with it could sound like</h2>
+        <p class="muted">These quotes and gym names are samples we wrote. They are not from customers.</p>
+        <div class="voices-grid">
+            <img src="/images/site/athlete-dumbbell.webp" alt="An athlete holding a dumbbell" width="800" height="1246" loading="lazy">
+            <ul>
+                @foreach ([
+                    ['I stopped hunting through the register to see who had not paid. It is one list now.', 'Iron Yard Fitness, Pune', '#ffb3d4'],
+                    ['The morning batch scans the code and walks in. The desk is free to talk to people.', 'Deccan Barbell Club, Hyderabad', '#8ff0dc'],
+                    ['I call members before their plan ends, not a month after they stop coming.', 'Second Wind Gym, Indore', '#ffe58a'],
+                ] as [$quote, $gym, $tone])
+                    <li style="--tone: {{ $tone }}; --i: {{ $loop->index }}">
+                        <span class="sample">Sample</span>
+                        <p>{{ $quote }}</p>
+                        <small>{{ $gym }}</small>
+                    </li>
+                @endforeach
+            </ul>
+            <img src="/images/site/athlete-kettlebell.webp" alt="An athlete holding a kettlebell" width="800" height="1246" loading="lazy">
         </div>
-    </section>
-
-    <section class="wrap ledger">
-        <h2>What else is in the book</h2>
-        <dl>
-            @foreach ([
-                'Your own plans' => 'Monthly, quarterly, yearly, personal training or Zumba, priced the way you sell them.',
-                'Renewals' => 'Expiring and expired memberships are listed, so you can call before the member drifts away.',
-                'Invoices' => 'Tax and discounts on each invoice, refunds when needed, and a PDF to share.',
-                'Expenses' => 'Rent, salaries, electricity and repairs, set against what you collect.',
-                'Staff' => 'Separate logins with their own permissions, plus staff attendance and leave.',
-                'Email reminders' => 'Automatic messages for dues, receipts and members who have stopped coming.',
-            ] as $title => $text)
-                <div><dt>{{ $title }}</dt><dd>{{ $text }}</dd></div>
-            @endforeach
-        </dl>
-        <div class="actions"><a class="btn btn-ruby" href="{{ route('site.features') }}">See all features</a></div>
     </section>
 
     <section class="steps">
         <div class="wrap">
-            <h2>Moving from your register</h2>
+            <div class="moving">
+                <h2>Moving from your register</h2>
+                <canvas data-lottie="/animations/treadmill.lottie" width="640" height="480" aria-hidden="true"></canvas>
+            </div>
             <ol>
                 <li><h3>Talk to us</h3><p>Tell us how your gym sells memberships and how many members you have.</p></li>
                 <li><h3>We set up your copy</h3><p>Your gym gets its own installation and database. Your member list can be imported from a spreadsheet file.</p></li>
@@ -97,11 +130,4 @@
         </div>
     </section>
 
-    <section class="band">
-        <img src="{{ config('site.photos.floor') }}" alt="A gym floor with rows of machines" loading="lazy">
-        <div class="wrap">
-            <h2>Want it in your gym?</h2>
-            <a class="btn btn-gold" href="{{ route('site.contact') }}">Get in touch</a>
-        </div>
-    </section>
 @endsection

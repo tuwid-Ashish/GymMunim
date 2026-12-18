@@ -7,7 +7,6 @@ use App\Models\Expense;
 use App\Services\Analytics\AnalyticsService;
 use App\Support\Analytics\AnalyticsDateRange;
 use App\Support\Filament\AuthorizesFinancialWidget;
-use Filament\Support\Facades\FilamentColor;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Filament\Widgets\Widget;
 use Illuminate\Support\Collection;
@@ -44,28 +43,6 @@ class ExpenseCategoriesDoughnutChartWidget extends Widget
     ];
 
     /**
-     * Resolve a registered Filament color shade (or return a fallback).
-     *
-     * @param  array<int | string, string | int> | null  $palette
-     */
-    private function colorShade(?array $palette, int|string $shade, string $fallback): string
-    {
-        if (is_array($palette)) {
-            $value = $palette[$shade] ?? null;
-            if (is_string($value) && filled($value)) {
-                return $value;
-            }
-
-            $fallbackValue = $palette[500] ?? $palette['500'] ?? null;
-            if (is_string($fallbackValue) && filled($fallbackValue)) {
-                return $fallbackValue;
-            }
-        }
-
-        return $fallback;
-    }
-
-    /**
      * Segment color palette for expense categories.
      *
      * Colors are resolved from the panel color configuration registered in
@@ -75,16 +52,8 @@ class ExpenseCategoriesDoughnutChartWidget extends Widget
      */
     private function segmentPalette(): array
     {
-        $primary = FilamentColor::getColor('primary');
-
-        return [
-            $this->colorShade($primary, 600, '#042f2e'),
-            $this->colorShade($primary, 500, '#084543'),
-            $this->colorShade($primary, 400, '#0e5c5a'),
-            $this->colorShade($primary, 300, '#157573'),
-            $this->colorShade($primary, 200, '#1c908d'),
-            $this->colorShade($primary, 100, '#24adaa'),
-        ];
+        // Checked to stay distinct for colour-blind viewers in this order.
+        return ['#7FA80F', '#8B6BF5', '#E0661A', '#0FA3A3', '#B08C00', '#E5689F'];
     }
 
     /**

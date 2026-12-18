@@ -178,7 +178,7 @@ BLADE,
                     ->alignRight()
                     ->state(function (Subscription $record): string {
                         $today = CarbonImmutable::today(AppConfig::timezone());
-                        $endDate = CarbonImmutable::parse($record->end_date, AppConfig::timezone())->startOfDay();
+                        $endDate = CarbonImmutable::parse($record->end_date->toDateString(), AppConfig::timezone());
 
                         if ($this->activeTab === 'expired') {
                             $days = max($endDate->diffInDays($today, false), 0);

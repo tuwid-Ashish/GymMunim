@@ -85,7 +85,7 @@ class ExpiringSoonSubscriptionsTableWidget extends TableWidget
                     ->alignRight()
                     ->state(function (Subscription $record): string {
                         $today = CarbonImmutable::today(AppConfig::timezone());
-                        $endDate = CarbonImmutable::parse($record->end_date, AppConfig::timezone())->startOfDay();
+                        $endDate = CarbonImmutable::parse($record->end_date->toDateString(), AppConfig::timezone());
 
                         $days = (int) max($today->diffInDays($endDate, false), 0);
 

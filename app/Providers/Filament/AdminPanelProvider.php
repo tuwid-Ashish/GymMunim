@@ -81,14 +81,17 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('GymMunim')
             ->brandLogo(fn (): string|HtmlString => $this->isAuthenticationPage()
                 ? new HtmlString(view('filament.auth.logo')->render())
-                : '/images/logo.svg')
-            ->darkModeBrandLogo(fn (): ?string => $this->isAuthenticationPage() ? null : '/images/logo-dark-mode.svg')
+                : '/images/logo-app.svg')
             ->brandLogoHeight(fn (): string => $this->isAuthenticationPage() ? '3rem' : '2.5rem')
-            ->favicon('/images/favicon.svg')
+            ->favicon('/images/favicon-app.svg')
             ->unsavedChangesAlerts()
             ->colors($this->colors())
-            ->defaultThemeMode(ThemeMode::Light)
-            ->sidebarWidth('12rem')
+            ->darkMode(isForced: true)
+            ->defaultThemeMode(ThemeMode::Dark)
+            // Each browser remembers whether it wants the menu at the side or on top.
+            ->topNavigation(fn (): bool => request()->cookie('gym_nav') === 'top')
+            ->sidebarWidth('13.5rem')
+            ->font('Inter')
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
             ->pages([
@@ -120,7 +123,7 @@ class AdminPanelProvider extends PanelProvider
             ->globalSearchKeyBindings(['command+k', 'ctrl+k'])
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
-                fn (): HtmlString => new HtmlString('<p class="text-center text-sm text-gray-500">A product of <a href="https://zarexa.tech" target="_blank" rel="noopener" class="font-medium text-primary-600">Zarexa</a></p>'),
+                fn (): HtmlString => new HtmlString('<p class="text-center text-sm text-gray-500">A product of <a href="https://zarexa.tech" target="_blank" rel="noopener" class="font-medium text-primary-400">Zarexa</a></p>'),
             )
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_AFTER,
@@ -144,70 +147,77 @@ class AdminPanelProvider extends PanelProvider
     protected function buildNavigation(NavigationBuilder $builder): NavigationBuilder
     {
         $administration = [
-            ...(Settings::canAccess() ? Settings::getNavigationItems() : []),
-            ...UserResource::getNavigationItems(),
-            ...StaffLeaveResource::getNavigationItems(),
-            ...RoleResource::getNavigationItems(),
+            ...$this->withIcon(Settings::canAccess() ? Settings::getNavigationItems() : [], 'gym-settings'),
+            ...$this->withIcon(UserResource::getNavigationItems(), 'gym-staff'),
+            ...$this->withIcon(StaffLeaveResource::getNavigationItems(), 'gym-leaves'),
+            ...$this->withIcon(RoleResource::getNavigationItems(), 'gym-roles'),
         ];
 
         $sales = [
-            ...EnquiryResource::getNavigationItems(),
-            ...FollowUpResource::getNavigationItems(),
+            ...$this->withIcon(EnquiryResource::getNavigationItems(), 'gym-enquiries'),
+            ...$this->withIcon(FollowUpResource::getNavigationItems(), 'gym-follow-ups'),
         ];
 
         $billing = [
-            ...InvoiceResource::getNavigationItems(),
-            ...ExpenseResource::getNavigationItems(),
+            ...$this->withIcon(InvoiceResource::getNavigationItems(), 'gym-invoices'),
+            ...$this->withIcon(ExpenseResource::getNavigationItems(), 'gym-expenses'),
         ];
 
         $communication = [
-            ...CommunicationTemplateResource::getNavigationItems(),
-            ...CommunicationDeliveryResource::getNavigationItems(),
+            ...$this->withIcon(CommunicationTemplateResource::getNavigationItems(), 'gym-templates'),
+            ...$this->withIcon(CommunicationDeliveryResource::getNavigationItems(), 'gym-deliveries'),
         ];
 
         $memberships = [
-            ...MemberResource::getNavigationItems(),
-            ...PlanResource::getNavigationItems(),
-            ...ServiceResource::getNavigationItems(),
-            ...SubscriptionResource::getNavigationItems(),
+            ...$this->withIcon(MemberResource::getNavigationItems(), 'gym-members'),
+            ...$this->withIcon(PlanResource::getNavigationItems(), 'gym-plans'),
+            ...$this->withIcon(ServiceResource::getNavigationItems(), 'gym-services'),
+            ...$this->withIcon(SubscriptionResource::getNavigationItems(), 'gym-subscriptions'),
         ];
 
         return $builder
             ->groups([
                 NavigationGroup::make(__('app.navigation.groups.sales'))
-                    ->icon('heroicon-o-shopping-cart')
                     ->items($sales)
                     ->collapsed(false),
 
                 NavigationGroup::make(__('app.navigation.groups.memberships'))
-                    ->icon('heroicon-o-user-group')
                     ->items($memberships)
                     ->collapsed(false),
 
                 NavigationGroup::make(__('app.navigation.groups.billing'))
-                    ->icon('heroicon-o-document-text')
                     ->items($billing)
                     ->collapsed(false),
 
                 NavigationGroup::make(__('app.navigation.groups.communication'))
-                    ->icon('heroicon-o-chat-bubble-left-right')
                     ->items($communication)
                     ->collapsed(false),
 
                 NavigationGroup::make(__('app.navigation.groups.administration'))
-                    ->icon('heroicon-o-wrench-screwdriver')
                     ->items($administration)
                     ->collapsed(false),
             ])
             ->items(
                 [
                     NavigationItem::make(__('app.navigation.dashboard'))
-                        ->icon('heroicon-o-chart-bar')
+                        ->icon('gym-dashboard')
                         ->url(fn () => Dashboard::getUrl())
                         ->activeWhen(fn () => request()->routeIs('filament.admin.pages.dashboard')),
-                    ...AttendanceResource::getNavigationItems(),
+                    ...$this->withIcon(AttendanceResource::getNavigationItems(), 'gym-attendance'),
                 ]
             );
+    }
+
+    /**
+     * @param  array<NavigationItem>  $items
+     * @return array<NavigationItem>
+     */
+    private function withIcon(array $items, string $icon): array
+    {
+        return array_map(
+            fn (NavigationItem $item): NavigationItem => $item->icon($icon)->activeIcon($icon),
+            $items,
+        );
     }
 
     /**
@@ -218,24 +228,19 @@ class AdminPanelProvider extends PanelProvider
     protected function colors(): array
     {
         return [
+            // Parrot green on black, with coral kept for dues and expiry.
             'primary' => [
-                50 => '#fdf2f3',
-                100 => '#fbe3e5',
-                200 => '#f7c8cc',
-                300 => '#ef9ca3',
-                400 => '#e26670',
-                500 => '#cc3342',
-                600 => '#b01c2c',
-                700 => '#9b111e',
-                800 => '#7d101b',
-                900 => '#5f1118',
-                950 => '#35060b',
+                50 => '#f9ffe5', 100 => '#f1ffc6', 200 => '#e5ff94', 300 => '#d5fb5c', 400 => '#c9f73f',
+                500 => '#c1f429', 600 => '#aee012', 700 => '#7fa80f', 800 => '#5d7a0f', 900 => '#4b6212', 950 => '#283804',
             ],
-            'danger' => Color::Rose,
-            'gray' => Color::Gray,
-            'info' => Color::Blue,
+            'danger' => Color::hex('#ff6d6d'),
+            'gray' => [
+                50 => '#fafafa', 100 => '#f4f4f4', 200 => '#e5e5e5', 300 => '#d0d0d0', 400 => '#a3a3a3',
+                500 => '#7a7a7a', 600 => '#555555', 700 => '#333333', 800 => '#222222', 900 => '#151515', 950 => '#0a0a0a',
+            ],
+            'info' => Color::Violet,
             'success' => Color::Emerald,
-            'warning' => Color::Orange,
+            'warning' => Color::Amber,
         ];
     }
 }

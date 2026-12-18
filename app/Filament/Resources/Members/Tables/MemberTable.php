@@ -20,6 +20,7 @@ use Filament\Actions\ViewAction;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ViewColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -34,6 +35,10 @@ class MemberTable
         return $table
             ->modifyQueryUsing(fn (Builder $query): Builder => $query
                 ->withMax('attendances as last_visit_at', 'checked_in_at')
+                ->withMax([
+                    'subscriptions as membership_ends_on' => fn (Builder $query): Builder => $query
+                        ->whereIn('status', ['upcoming', 'ongoing', 'expiring', 'expired']),
+                ], 'end_date')
                 ->withCount([
                     'attendances as visits_last_30_days' => fn (Builder $query): Builder => $query
                         ->where('visited_on', '>=', Carbon::now(AppConfig::timezone())->subDays(29)->toDateString()),
@@ -44,24 +49,30 @@ class MemberTable
                     ->toggleable(isToggledHiddenByDefault: true),
                 ImageColumn::make('photo')
                     ->circular()
-                    ->defaultImageUrl(fn (Member $record): string => 'https://ui-avatars.com/api/?background=000&color=fff&name='.$record->name),
+                    ->defaultImageUrl(fn (Member $record): string => 'https://ui-avatars.com/api/?background=c1f429&color=0a0a0a&name='.$record->name),
                 TextColumn::make('code')
                     ->searchable(),
                 TextColumn::make('name')
                     ->searchable()
                     ->label(__('app.fields.name')),
+                ViewColumn::make('membership_ends_on')
+                    ->label(__('app.resources.subscriptions.singular'))
+                    ->view('filament.gym.meter')
+                    ->sortable(),
                 TextColumn::make('email')
                     ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->label(__('app.fields.email')),
                 TextColumn::make('gender')
                     ->searchable()
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->label(__('app.fields.gender')),
                 TextColumn::make('contact')
                     ->searchable()
                     ->label(__('app.fields.contact')),
                 TextColumn::make('last_visit_at')
                     ->label(__('app.fields.last_visit'))
-                    ->dateTime('d M Y, h:i A')
+                    ->dateTime('d M Y, h:i A', AppConfig::timezone())
                     ->placeholder(__('app.attendance.never_visited'))
                     ->sortable(),
                 TextColumn::make('visits_last_30_days')
